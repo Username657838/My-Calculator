@@ -1,0 +1,507 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Diagnostics.Eventing.Reader;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Drawing.Text;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Policy;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Juancho_s_Calculator
+{
+    public partial class Calcu : Form
+    {
+        public Calcu()
+           //This is the base of the form, the calculator//
+        {
+            InitializeComponent();
+        }
+
+        double enterfirstValue, entersecondValue;
+        string op;
+        int q;
+        private void Form1_Load(object sender, EventArgs e)
+            //This is where you can resize the form//
+        {
+            Width = 360;
+            Height = 520;
+            txtResult.Width = 308;
+        }
+
+        private void standardToolStripMenuItem_Click(object sender, EventArgs e)
+            /*This is where you have a menu contains two options,
+              standard and scientific*/
+        {
+            Form1_Load(sender, e);
+        }
+
+        private void scientificToolStripMenuItem_Click(object sender, EventArgs e)
+            /*This is where you can switch
+              to the scientific calculator*/
+        {
+            Width = 760;
+            Height = 520;
+            txtResult.Width = 641;
+        }
+
+        private void btn1_Click(object sender, EventArgs e)
+            /*These are the basic numbers for the calculator
+              (we skip 0-9 as its the same code)*/
+        {
+            if (txtResult.Text == "0")
+            {
+                txtResult.Text = "1";
+            }
+            else
+            {
+                txtResult.Text = txtResult.Text + "1";
+            }
+        }
+
+        private void btn2_Click(object sender, EventArgs e)
+        {
+            if (txtResult.Text == "0")
+            {
+                txtResult.Text = "2";
+            }
+            else
+            {
+                txtResult.Text = txtResult.Text + "2";
+            }
+        }
+
+        private void btn3_Click(object sender, EventArgs e)
+        {
+            if (txtResult.Text == "0")
+            {
+                txtResult.Text = "3";
+            }
+            else
+            {
+                txtResult.Text = txtResult.Text + "3";
+            }
+        }
+
+        private void btn4_Click(object sender, EventArgs e)
+        {
+            if (txtResult.Text == "0")
+            {
+                txtResult.Text = "4";
+            }
+            else
+            {
+                txtResult.Text = txtResult.Text + "4";
+            }
+        }
+
+        private void btn5_Click(object sender, EventArgs e)
+        {
+            if (txtResult.Text == "0")
+            {
+                txtResult.Text = "5";
+            }
+            else
+            {
+                txtResult.Text = txtResult.Text + "5";
+            }
+        }
+
+        private void btn6_Click(object sender, EventArgs e)
+        {
+            if (txtResult.Text == "0")
+            {
+                txtResult.Text = "6";
+            }
+            else
+            {
+                txtResult.Text = txtResult.Text + "6";
+            }
+        }
+
+        private void btn7_Click(object sender, EventArgs e)
+        {
+            if (txtResult.Text == "0")
+            {
+                txtResult.Text = "7";
+            }
+            else
+            {
+                txtResult.Text = txtResult.Text + "7";
+            }
+        }
+
+        private void btn8_Click(object sender, EventArgs e)
+        {
+            if (txtResult.Text == "0")
+            {
+                txtResult.Text = "8";
+            }
+            else
+            {
+                txtResult.Text = txtResult.Text + "8";
+            }
+        }
+
+        private void btn9_Click(object sender, EventArgs e)
+        {
+            if (txtResult.Text == "0")
+            {
+                txtResult.Text = "9";
+            }
+            else
+            {
+                txtResult.Text = txtResult.Text + "9";
+            }
+        }
+
+        private void btn0_Click(object sender, EventArgs e)
+        {
+            if (txtResult.Text == "0")
+            {
+                txtResult.Text = "0";
+            }
+            else
+            {
+                txtResult.Text = txtResult.Text + "0";
+            }
+        }
+
+        private void btnBS_Click(object sender, EventArgs e)
+            /*This is where you delete the last digit,
+              and the default value is 0*/
+        {
+            if (txtResult.Text.Length > 0)
+            {
+                txtResult.Text = txtResult.Text.Remove(txtResult.Text.Length - 1, 1);
+            }
+
+            if (txtResult.Text == "")
+            {
+                txtResult.Text = "0";
+            }
+        }
+
+        private void btnCE_Click(object sender, EventArgs e)
+            //This clears the most recent input//
+        {
+            txtResult.Text = "0";
+
+            string f, s;
+
+            f = Convert.ToString(enterfirstValue);
+            s = Convert.ToString(entersecondValue);
+            f = "";
+            s = "";
+        }
+
+        private void btnC_Click(object sender, EventArgs e)
+            //This clears every input//
+        {
+            txtResult.Text = "0";
+        }
+
+        private void btnPM_Click(object sender, EventArgs e)
+           //This changes the start of the sign to - or +//
+        {
+            Double q;
+            q = Convert.ToDouble(txtResult.Text);
+            txtResult.Text = Convert.ToString(-1 * q);
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+           //This adds the plus+ symbol, which adds up//
+        {
+            enterfirstValue = Double.Parse(txtResult.Text);
+            op = "+";
+            txtResult.Text = "";
+        }
+
+
+        private void btnSub_Click(object sender, EventArgs e)
+           //This subtracts the minus- symbol, which lowers down//
+        {
+            enterfirstValue = Double.Parse(txtResult.Text);
+            op = "-";
+            txtResult.Text = "";
+        }
+
+        private void btnMult_Click(object sender, EventArgs e)
+           //This multiply* symbol can mulltiply any number//
+        {
+            enterfirstValue = Double.Parse(txtResult.Text);
+            op = "*";
+            txtResult.Text = "";
+        }
+
+        private void btnDiv_Click(object sender, EventArgs e)
+           /*This divide/ symbol can divide any number,
+             except zero(0)*/
+        {
+            enterfirstValue = Double.Parse(txtResult.Text);
+            op = "/";
+            txtResult.Text = "";
+        }
+
+        private void btnDot_Click(object sender, EventArgs e)
+           //This adds a dot that separates decimal places//
+        {
+            if (btnDot.Text == ".")
+            {
+                if (!txtResult.Text.Contains("."))
+                {
+                    txtResult.Text = txtResult.Text + ".";
+                }
+            }
+            if(!txtResult.Text.Contains("."))
+            {
+                txtResult.Text = txtResult.Text + ".";
+            }
+        }
+
+        private void btnEqual_Click(object sender, EventArgs e)
+           //This equals the final result of the calculation//
+        {
+            entersecondValue = Double.TryParse(txtResult.Text, out double result) ? result : 0;
+
+            switch (op)
+            {
+                case "+":
+                    txtResult.Text = (enterfirstValue + entersecondValue).ToString();
+                    break;
+                case "-":
+                    txtResult.Text = (enterfirstValue - entersecondValue).ToString();
+                    break;
+                case "*":
+                    txtResult.Text = (enterfirstValue * entersecondValue).ToString();
+                    break;
+                case "/":
+                    txtResult.Text = (enterfirstValue / entersecondValue).ToString();
+                    break;
+
+                case "Mod":
+                    txtResult.Text = (enterfirstValue % entersecondValue).ToString();
+                    break;
+
+                case "Exp":
+                 txtResult.Text = (Math.Pow(enterfirstValue, entersecondValue)).ToString();
+                    break;
+
+                default:
+                    txtResult.Text = "Error";
+                    break;
+            }
+        }
+
+        private void btnPie_Click(object sender, EventArgs e)
+           //This adds a Pi value//
+        {
+            txtResult.Text = "3.14159265358997623";
+        }
+
+        private void btnLog_Click(object sender, EventArgs e)
+            /*This determine the exponent on the given number
+             (default to 10)*/
+        {
+            double logg;
+
+            logg = Convert.ToDouble(txtResult.Text);
+            logg = Math.Log10(logg);
+            txtResult.Text = logg.ToString();
+        }
+
+        private void btnSqrt_Click(object sender, EventArgs e)
+            //This multiplies itself to the given number//
+        {
+            double Sqt;
+            Sqt = Convert.ToDouble(txtResult.Text);
+            Sqt = Math.Sqrt(Sqt);
+            txtResult.Text = Sqt.ToString();
+        }
+
+        private void btnx2_Click(object sender, EventArgs e)
+           //This multiplies itself TWO times//
+        {
+            double x2;
+            x2 = Convert.ToDouble(txtResult.Text);
+            txtResult.Text = (x2 * x2).ToString();
+        }
+
+        private void btnx3_Click(object sender, EventArgs e)
+            //This multiplies itself THREE times//
+        {
+            double x3;
+            x3 = Convert.ToDouble(txtResult.Text);
+            txtResult.Text = (x3 * x3 * x3).ToString();
+        }
+
+        private void btnDec_Click(object sender, EventArgs e)
+            //This gives a decimal/dot to the last number//
+        {
+            double dec;
+            dec = Convert.ToDouble(txtResult.Text);
+
+            int i1, i2;
+            i1 = Convert.ToInt32(dec);
+            i2 = (int)Math.Round(dec, MidpointRounding.AwayFromZero);
+            txtResult.Text = i2.ToString();
+        }
+
+        private void btnSin_Click(object sender, EventArgs e)
+           //This is a trigometric function describing shapes and graphs//
+        {
+            double sin = Convert.ToDouble(txtResult.Text);
+            sin = Math.Sin(sin);
+            txtResult.Text = sin.ToString();
+        }
+
+        private void btnSinh_Click(object sender, EventArgs e)
+           /*This is a hyperbolic function that finds the ODD parts,
+             of exponential functions*/
+        {
+            double sinh = Convert.ToDouble(txtResult.Text);
+            sinh = Math.Sinh(sinh);
+            txtResult.Text = sinh.ToString();
+        }
+
+        private void btnCosh_Click(object sender, EventArgs e)
+           /*This is a hyperbolic function that finds the EVEN parts,
+             of exponential functions*/
+        {
+            double coh = Convert.ToDouble(txtResult.Text);
+            coh = Math.Cosh(coh);
+            txtResult.Text = coh.ToString();
+        }
+
+        private void btnCos_Click(object sender, EventArgs e)
+           /*This is a cosine function that  gives the ratio,
+             of the adjacent side of triangle*/
+        {
+            double co = Convert.ToDouble(txtResult.Text);
+            co = Math.Cos(co);
+            txtResult.Text = co.ToString();
+        }
+
+        private void btnTan_Click(object sender, EventArgs e)
+            /*This is a trigonometry function that relates the angles
+              of a right triangle to the ratios*/
+        {
+            double tan = Convert.ToDouble(txtResult.Text);
+            tan = Math.Tan(tan);
+            txtResult.Text = tan.ToString();
+        }
+
+        private void btnTanh_Click(object sender, EventArgs e)
+             /*This is a hyperbolic function that relates ratio
+               of hyperbolic sine to hyperbolic cosine*/
+        {
+            double tah = Convert.ToDouble(txtResult.Text);
+            tah = Math.Tanh(tah);
+            txtResult.Text = tah.ToString();
+        }
+
+        private void btnBin_Click(object sender, EventArgs e)
+            /*This is a binary system base-2 number system,
+              that uses digits 0 and 1*/
+        {
+            int bin = int.Parse(txtResult.Text);
+            txtResult.Text = Convert.ToString(bin, 2);
+        }
+
+        private void btnHex_Click(object sender, EventArgs e)
+            /*This is a hexadecimal system base-16 number system,
+              that uses digits 0–9 and letters A–F*/
+        {
+            int hex = int.Parse(txtResult.Text);
+            txtResult.Text = Convert.ToString(hex, 16);
+        }
+
+        private void button31_Click(object sender, EventArgs e)
+            /*This is the reciprocal or multiplicative inverse,
+              multiplying with x equal to 1*/
+        {
+            double input;
+            if (double.TryParse(txtResult.Text, out input))
+            {
+
+                double result = 1 / input;
+                txtResult.Text = result.ToString();
+            }
+            else
+            {
+                txtResult.Text = "Please enter a valid number";
+            }
+        }
+
+        private void button32_Click(object sender, EventArgs e)
+            /*This determine the exponent on the given number
+              (set to 1)*/
+        {
+            double Ix = Convert.ToDouble(txtResult.Text);
+            Ix = Math.Log(Ix);
+            txtResult.Text = Ix.ToString();
+        }
+
+        private void btnPerc_Click(object sender, EventArgs e)
+            /*This represents a part of 100 and calculating it,
+               to the chosen value*/
+        {
+            double Per;
+            Per = Convert.ToDouble(txtResult.Text) / Convert.ToDouble(100);
+            txtResult.Text = Per.ToString();
+        }
+
+        private void btnOct_Click(object sender, EventArgs e)
+             /*This is a Octagon system base-8 number system,
+               that uses digits 0–7*/
+        {
+            int oct = int.Parse(txtResult.Text);
+            txtResult.Text = Convert.ToString(oct, 8);
+        }
+
+        private void btnExp_Click(object sender, EventArgs e)
+             /*This is a exponential function, 
+               raising Euler’s number e to a power*/
+        {
+            enterfirstValue = Double.Parse(txtResult.Text);
+            op = "Exp";
+            txtResult.Text = "";
+        }
+
+        private void btnMod_Click(object sender, EventArgs e)
+            //This gives the remainder after division//
+        {
+            enterfirstValue = Double.Parse(txtResult.Text);
+            op = "Mod";
+            txtResult.Text = "";
+        }
+
+        private void txtResult_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void exitToolStripMenuItem_Click(object sender, EventArgs e)
+              //This menu gives you an option to close the callculator//
+        {
+            DialogResult iQuit;
+
+            iQuit = MessageBox.Show("Do you want to exit?", "The_Calculator", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (iQuit == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+            else
+            {
+                return;
+            }
+        }
+    }
+}
